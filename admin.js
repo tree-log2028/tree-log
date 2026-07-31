@@ -1,4 +1,6 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 
 import {
     getFirestore,
@@ -8,37 +10,43 @@ import {
 
 import {
     getAuth,
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-// Firebase Configuration
+
 const firebaseConfig = {
 
-    apiKey: "AIzaSyD2XTkIln4iMgR_lE6sDlqI_O8NaTV5ebo",
+    apiKey: "AIzaSyDFEq_HYqVpfiR7YnqRUVb9t068KoxroTs",
 
-    authDomain: "tree-log-42cf3.firebaseapp.com",
+    authDomain: "treelog-f78e6.firebaseapp.com",
 
-    projectId: "tree-log-42cf3",
+    projectId: "treelog-f78e6",
 
-    storageBucket: "tree-log-42cf3.firebasestorage.app",
+    storageBucket: "treelog-f78e6.firebasestorage.app",
 
-    messagingSenderId: "580957773231",
+    messagingSenderId: "318050483954",
 
-    appId: "1:580957773231:web:d9a8301c3a869e157fa35a"
+    appId: "1:318050483954:web:938319d78b3d527664da6b",
+
+    measurementId: "G-WVD8X3JFRF"
 
 };
 
-// Initialize Firebase
+
 const app = initializeApp(firebaseConfig);
 
 const db = getFirestore(app);
 
 const auth = getAuth(app);
 
-// Protect Admin Page
-onAuthStateChanged(auth, (user) => {
 
-    if (!user) {
+const status = document.getElementById("status");
+
+
+onAuthStateChanged(auth, function(user){
+
+    if(!user){
 
         window.location.href = "login.html";
 
@@ -46,61 +54,103 @@ onAuthStateChanged(auth, (user) => {
 
 });
 
-// Save Button
-document.getElementById("saveBtn").addEventListener("click", saveTree);
+
+document
+    .getElementById("saveBtn")
+    .addEventListener("click", saveTree);
+
 
 async function saveTree(){
 
-    const treeID = document.getElementById("treeID").value.trim().toUpperCase();
+    const treeID =
+        document.getElementById("treeID")
+        .value
+        .trim()
+        .toUpperCase();
 
-    const commonName = document.getElementById("commonName").value.trim();
+    const commonName =
+        document.getElementById("commonName")
+        .value
+        .trim();
 
-    const scientificName = document.getElementById("scientificName").value.trim();
+    const scientificName =
+        document.getElementById("scientificName")
+        .value
+        .trim();
 
-    const age = document.getElementById("age").value.trim();
+    const age =
+        document.getElementById("age")
+        .value
+        .trim();
 
-    const location = document.getElementById("location").value.trim();
+    const location =
+        document.getElementById("location")
+        .value
+        .trim();
 
-    if(treeID===""){
 
-        alert("Please enter a Tree ID.");
+    if(treeID === ""){
+
+        status.style.color = "red";
+
+        status.textContent =
+            "Please enter a Tree ID.";
 
         return;
 
     }
 
+
+    status.style.color = "#555";
+
+    status.textContent = "Saving tree...";
+
+
     try{
 
-        await setDoc(doc(db,"trees",treeID),{
+        await setDoc(
+            doc(db, "trees", treeID),
+            {
+                treeID: treeID,
+                "Common Name": commonName,
+                "Scientific Name": scientificName,
+                "Age": age,
+                "Location": location,
+                updatedAt: new Date().toISOString()
+            },
+            {
+                merge: true
+            }
+        );
 
-            "Common Name": commonName,
 
-            "Scientific Name": scientificName,
+        status.style.color = "green";
 
-            "Age": age,
+        status.textContent =
+            "✅ Tree saved successfully!";
 
-            "Location": location
 
-        });
+        document.getElementById("treeID").value = "";
 
-        document.getElementById("status").style.color="green";
+        document.getElementById("commonName").value = "";
 
-        document.getElementById("status").innerHTML="✅ Tree Saved Successfully!";
+        document.getElementById("scientificName").value = "";
 
-        // Clear form
-        document.getElementById("treeID").value="";
-        document.getElementById("commonName").value="";
-        document.getElementById("scientificName").value="";
-        document.getElementById("age").value="";
-        document.getElementById("location").value="";
+        document.getElementById("age").value = "";
+
+        document.getElementById("location").value = "";
+
 
     }
 
     catch(error){
 
-        document.getElementById("status").style.color="red";
+        console.error(error);
 
-        document.getElementById("status").innerHTML=error.message;
+        status.style.color = "red";
+
+        status.textContent =
+            "❌ " + error.message;
 
     }
 
