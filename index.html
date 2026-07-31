@@ -1,16 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Tree Log</title>
 
 <style>
+
+*{
+    box-sizing:border-box;
+}
+
 body{
     margin:0;
+    min-height:100vh;
     font-family:Arial,Helvetica,sans-serif;
     background:#e8f5e9;
     text-align:center;
+    display:flex;
+    flex-direction:column;
 }
 
 header{
@@ -54,11 +64,23 @@ button:hover{
     background:#1b5e20;
 }
 
+.adminButton{
+    display:inline-block;
+    text-decoration:none;
+}
+
 .footer{
-    margin-top:25px;
+    margin-top:auto;
+    padding:20px;
     color:#666;
     font-size:14px;
+    line-height:1.6;
 }
+
+.footer strong{
+    color:#2e7d32;
+}
+
 </style>
 
 </head>
@@ -76,8 +98,10 @@ button:hover{
 <p>Enter a Tree ID or scan a QR Code.</p>
 
 <input
-id="treeID"
-placeholder="Example: TR001">
+    id="treeID"
+    placeholder="Example: TR001"
+    autocomplete="off"
+>
 
 <br>
 
@@ -87,62 +111,64 @@ Open Tree
 
 <br><br>
 
-<a href="login.html">
+<a href="login.html" class="adminButton">
 <button type="button">
 🔐 Tree Log Admin
 </button>
 </a>
 
-<div class="footer">
-Tree Log Management System
 </div>
 
-</div>
+<footer class="footer">
+
+<strong>Developed by Eshaan and Aksharan — MAIS 2026</strong>
+<br>
+Developed for
+<a
+    href="https://skylightworld.org/"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+Skylight World
+</a>
+
+</footer>
 
 <script>
 
 function openTree(){
 
-    let id = document.getElementById("treeID").value.trim().toUpperCase();
+    const input = document.getElementById("treeID");
 
-    if(id==""){
+    const id = input.value.trim().toUpperCase();
+
+    if(id === ""){
 
         alert("Please enter a Tree ID 🌱");
+
+        input.focus();
+
         return;
 
     }
 
-    window.location.href="tree.html?id="+id;
+    window.location.href =
+        "tree.html?id=" + encodeURIComponent(id);
 
 }
 
-</script>
+document.getElementById("treeID").addEventListener("keydown", function(event){
 
-<script type="module">
+    if(event.key === "Enter"){
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        openTree();
 
-const firebaseConfig = {
+    }
 
-    apiKey: "AIzaSyD2XTkIln4iMgR_lE6sDlqI_O8NaTV5ebo",
-
-    authDomain: "tree-log-42cf3.firebaseapp.com",
-
-    projectId: "tree-log-42cf3",
-
-    storageBucket: "tree-log-42cf3.firebasestorage.app",
-
-    messagingSenderId: "580957773231",
-
-    appId: "1:580957773231:web:d9a8301c3a869e157fa35a"
-
-};
-
-initializeApp(firebaseConfig);
-
-console.log("🔥 Firebase Connected");
+});
 
 </script>
 
 </body>
+
 </html>
