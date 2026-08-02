@@ -10,6 +10,10 @@
 
 <style>
 
+/* =========================
+   GENERAL PAGE
+========================= */
+
 *{
     box-sizing:border-box;
 }
@@ -19,7 +23,13 @@ body{
     font-family:Arial,Helvetica,sans-serif;
     background:#e8f5e9;
     color:#222;
+    min-height:100vh;
 }
+
+
+/* =========================
+   HEADER
+========================= */
 
 header{
     background:#2e7d32;
@@ -29,6 +39,11 @@ header{
     font-size:32px;
     font-weight:bold;
 }
+
+
+/* =========================
+   MAIN CARD
+========================= */
 
 .card{
     background:white;
@@ -43,7 +58,13 @@ header{
 h2{
     color:#2e7d32;
     margin-top:0;
+    text-align:center;
 }
+
+
+/* =========================
+   TREE IMAGE
+========================= */
 
 .tree-image{
     width:100%;
@@ -53,6 +74,11 @@ h2{
     margin:20px 0;
     display:none;
 }
+
+
+/* =========================
+   TREE INFORMATION
+========================= */
 
 .info{
     text-align:left;
@@ -72,6 +98,23 @@ h2{
     color:#2e7d32;
 }
 
+
+/* =========================
+   STATUS
+========================= */
+
+#status{
+    text-align:center;
+    font-size:18px;
+    color:#555;
+    margin:20px 0;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
 button{
     background:#2e7d32;
     color:white;
@@ -87,12 +130,54 @@ button:hover{
     background:#1b5e20;
 }
 
-#status{
+
+/* =========================
+   QR CODE
+========================= */
+
+#qrContainer{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+
+    background:white;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.30);
+
     text-align:center;
-    font-size:18px;
-    color:#555;
-    margin:20px 0;
+
+    z-index:1000;
+
+    width:125px;
 }
+
+#qrcode{
+    width:105px;
+    height:105px;
+    margin:auto;
+}
+
+#qrcode img,
+#qrcode canvas{
+    width:105px !important;
+    height:105px !important;
+}
+
+#qrContainer small{
+    display:block;
+    font-size:10px;
+    color:#555;
+    margin-top:5px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
 
 .footer{
     text-align:left;
@@ -112,93 +197,211 @@ button:hover{
     text-decoration:underline;
 }
 
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    header{
+        font-size:26px;
+    }
+
+    .card{
+        width:94%;
+        padding:20px;
+    }
+
+    .info p{
+        font-size:16px;
+    }
+
+    #qrContainer{
+        right:10px;
+        bottom:10px;
+        width:100px;
+        padding:7px;
+    }
+
+    #qrcode{
+        width:85px;
+        height:85px;
+    }
+
+    #qrcode img,
+    #qrcode canvas{
+        width:85px !important;
+        height:85px !important;
+    }
+
+    #qrContainer small{
+        font-size:8px;
+    }
+
+}
+
 </style>
 
 </head>
 
+
 <body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
 
 <header>
 🌳 Tree Log
 </header>
 
 
+<!-- =========================
+     TREE CARD
+========================= -->
+
 <div class="card">
 
-<h2 id="title">
-Tree Details
-</h2>
-
-<p id="status">
-Loading tree information...
-</p>
+    <h2 id="title">
+        Tree Details
+    </h2>
 
 
-<img
-    id="treeImage"
-    class="tree-image"
-    alt="Tree photograph"
->
+    <p id="status">
+        Loading tree information...
+    </p>
 
 
-<div
-    id="treeInfo"
-    class="info"
-    style="display:none;"
->
+    <!-- TREE IMAGE -->
 
-<p>
-<span class="label">Tree ID:</span>
-<span id="treeID"></span>
-</p>
+    <img
+        id="treeImage"
+        class="tree-image"
+        alt="Tree photograph"
+    >
 
-<p>
-<span class="label">Common Name:</span>
-<span id="commonName"></span>
-</p>
 
-<p>
-<span class="label">Scientific Name:</span>
-<span id="scientificName"></span>
-</p>
+    <!-- TREE INFORMATION -->
 
-<p>
-<span class="label">Age:</span>
-<span id="age"></span>
-</p>
+    <div
+        id="treeInfo"
+        class="info"
+        style="display:none;"
+    >
 
-<p>
-<span class="label">Location:</span>
-<span id="location"></span>
-</p>
+        <p>
+            <span class="label">
+                Tree ID:
+            </span>
+
+            <span id="treeID">
+            </span>
+        </p>
+
+
+        <p>
+            <span class="label">
+                Common Name:
+            </span>
+
+            <span id="commonName">
+            </span>
+        </p>
+
+
+        <p>
+            <span class="label">
+                Scientific Name:
+            </span>
+
+            <span id="scientificName">
+            </span>
+        </p>
+
+
+        <p>
+            <span class="label">
+                Age:
+            </span>
+
+            <span id="age">
+            </span>
+        </p>
+
+
+        <p>
+            <span class="label">
+                Location:
+            </span>
+
+            <span id="location">
+            </span>
+        </p>
+
+    </div>
+
+
+    <button onclick="goHome()">
+        ← Back to Tree Log
+    </button>
 
 </div>
 
 
-<button onclick="goHome()">
-← Back to Tree Log
-</button>
+<!-- =========================
+     AUTOMATIC QR CODE
+========================= -->
+
+<div id="qrContainer">
+
+    <div id="qrcode">
+    </div>
+
+    <small>
+        Scan to open this tree
+    </small>
 
 </div>
 
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer class="footer">
 
-<strong>Developed by Eshaan and Aksharan — MAIS 2026</strong>
-<br>
+    <strong>
+        Developed by Eshaan and Aksharan — MAIS 2026
+    </strong>
 
-Developed for
+    <br>
 
-<a
-    href="https://skylightworld.org/"
-    target="_blank"
-    rel="noopener noreferrer"
->
-Skylight World
-</a>
+    Developed for
+
+    <a
+        href="https://skylightworld.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Skylight World
+    </a>
 
 </footer>
 
+
+<!-- =========================
+     QR CODE LIBRARY
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js">
+</script>
+
+
+<!-- =========================
+     NORMAL JAVASCRIPT
+========================= -->
 
 <script>
 
@@ -210,6 +413,10 @@ function goHome(){
 
 </script>
 
+
+<!-- =========================
+     FIREBASE
+========================= -->
 
 <script type="module">
 
@@ -225,92 +432,150 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 
+/* =========================
+   FIREBASE CONFIGURATION
+========================= */
+
 const firebaseConfig = {
 
-    apiKey: "AIzaSyDFEq_HYqVpfiR7YnqRUVb9t068KoxroTs",
+    apiKey:
+        "AIzaSyDFEq_HYqVpfiR7YnqRUVb9t068KoxroTs",
 
-    authDomain: "treelog-f78e6.firebaseapp.com",
+    authDomain:
+        "treelog-f78e6.firebaseapp.com",
 
-    projectId: "treelog-f78e6",
+    projectId:
+        "treelog-f78e6",
 
-    storageBucket: "treelog-f78e6.firebasestorage.app",
+    storageBucket:
+        "treelog-f78e6.firebasestorage.app",
 
-    messagingSenderId: "318050483954",
+    messagingSenderId:
+        "318050483954",
 
-    appId: "1:318050483954:web:938319d78b3d527664da6b",
+    appId:
+        "1:318050483954:web:938319d78b3d527664da6b",
 
-    measurementId: "G-WVD8X3JFRF"
+    measurementId:
+        "G-WVD8X3JFRF"
 
 };
 
 
-const app = initializeApp(firebaseConfig);
+/* =========================
+   INITIALIZE FIREBASE
+========================= */
 
-const db = getFirestore(app);
+const app =
+    initializeApp(firebaseConfig);
 
-
-const status =
-    document.getElementById("status");
-
-const treeInfo =
-    document.getElementById("treeInfo");
-
-const treeImage =
-    document.getElementById("treeImage");
+const db =
+    getFirestore(app);
 
 
-/*
-    Get Tree ID from URL
-
-    Example:
-
-    tree.html?id=TR001
-*/
+/* =========================
+   GET TREE ID
+========================= */
 
 const params =
-    new URLSearchParams(window.location.search);
+    new URLSearchParams(
+        window.location.search
+    );
+
 
 const treeID =
     params.get("id");
 
 
+/* =========================
+   CHECK TREE ID
+========================= */
+
 if(!treeID){
 
-    status.style.color = "red";
+    document.getElementById("status").style.color =
+        "red";
 
-    status.textContent =
+    document.getElementById("status").textContent =
         "❌ No Tree ID was provided.";
 
 }
 
 else{
 
-    loadTree(treeID.toUpperCase());
+    const cleanTreeID =
+        treeID.trim().toUpperCase();
+
+
+    /*
+        Generate QR immediately.
+
+        Example:
+
+        TR007
+
+        becomes:
+
+        https://tree-log2028.github.io/tree-log/tree.html?id=TR007
+    */
+
+    const qrURL =
+        window.location.origin +
+        window.location.pathname +
+        "?id=" +
+        encodeURIComponent(cleanTreeID);
+
+
+    new QRCode(
+        document.getElementById("qrcode"),
+        {
+            text:qrURL,
+            width:105,
+            height:105,
+            correctLevel:QRCode.CorrectLevel.M
+        }
+    );
+
+
+    loadTree(cleanTreeID);
 
 }
 
+
+/* =========================
+   LOAD TREE FROM FIRESTORE
+========================= */
 
 async function loadTree(id){
 
     try{
 
-        status.textContent =
+        document.getElementById("status").textContent =
             "Loading tree information...";
 
 
         const treeRef =
-            doc(db, "trees", id);
+            doc(
+                db,
+                "trees",
+                id
+            );
 
 
         const treeSnap =
             await getDoc(treeRef);
 
 
+        /* =====================
+           TREE DOES NOT EXIST
+        ===================== */
+
         if(!treeSnap.exists()){
 
-            status.style.color = "red";
+            document.getElementById("status").style.color =
+                "red";
 
-            status.textContent =
+            document.getElementById("status").textContent =
                 "❌ Tree " + id + " was not found.";
 
             return;
@@ -318,46 +583,61 @@ async function loadTree(id){
         }
 
 
+        /* =====================
+           GET DATA
+        ===================== */
+
         const data =
             treeSnap.data();
 
 
-        /*
-            Display information
-        */
+        /* =====================
+           TREE ID
+        ===================== */
 
-        document.getElementById("treeID")
-            .textContent =
+        document.getElementById("treeID").textContent =
             data.treeID || id;
 
 
-        document.getElementById("commonName")
-            .textContent =
-            data["Common Name"] || "Not available";
+        /* =====================
+           COMMON NAME
+        ===================== */
+
+        document.getElementById("commonName").textContent =
+            data["Common Name"] ||
+            "Not available";
 
 
-        document.getElementById("scientificName")
-            .textContent =
-            data["Scientific Name"] || "Not available";
+        /* =====================
+           SCIENTIFIC NAME
+        ===================== */
+
+        document.getElementById("scientificName").textContent =
+            data["Scientific Name"] ||
+            "Not available";
 
 
-        document.getElementById("age")
-            .textContent =
-            data.Age || "Not available";
+        /* =====================
+           AGE
+        ===================== */
+
+        document.getElementById("age").textContent =
+            data.Age ||
+            "Not available";
 
 
-        document.getElementById("location")
-            .textContent =
-            data.Location || "Not available";
+        /* =====================
+           LOCATION
+        ===================== */
+
+        document.getElementById("location").textContent =
+            data.Location ||
+            "Not available";
 
 
-        /*
-            Load image from GitHub Pages
-
-            Example:
-
-            images/TR001.jpg
-        */
+        /* =====================
+           TREE IMAGE
+        ===================== */
 
         const imagePath =
             "images/" +
@@ -365,47 +645,75 @@ async function loadTree(id){
             ".jpg";
 
 
-        treeImage.src = imagePath;
+        const treeImage =
+            document.getElementById("treeImage");
 
 
-        treeImage.onload = function(){
-
-            treeImage.style.display = "block";
-
-        };
+        treeImage.src =
+            imagePath;
 
 
-        treeImage.onerror = function(){
+        treeImage.onload =
+            function(){
 
-            treeImage.style.display = "none";
+                treeImage.style.display =
+                    "block";
 
-        };
+            };
 
 
-        status.style.color = "green";
+        treeImage.onerror =
+            function(){
 
-        status.textContent =
+                treeImage.style.display =
+                    "none";
+
+            };
+
+
+        /* =====================
+           SHOW INFORMATION
+        ===================== */
+
+        document.getElementById("treeInfo").style.display =
+            "block";
+
+
+        document.getElementById("status").style.color =
+            "green";
+
+
+        document.getElementById("status").textContent =
             "✅ Tree found!";
 
 
-        treeInfo.style.display = "block";
+        /* =====================
+           CHANGE TITLE
+        ===================== */
 
-
-        document.getElementById("title")
-            .textContent =
+        document.getElementById("title").textContent =
             "🌳 " +
-            (data["Common Name"] || "Tree Details");
-
+            (
+                data["Common Name"] ||
+                "Tree Details"
+            );
 
     }
 
+
     catch(error){
 
-        console.error(error);
+        console.error(
+            "Firebase error:",
+            error
+        );
 
-        status.style.color = "red";
 
-        status.textContent =
+        document.getElementById("status").style.color =
+            "red";
+
+
+        document.getElementById("status").textContent =
             "❌ Unable to load tree information.";
 
     }
@@ -413,6 +721,7 @@ async function loadTree(id){
 }
 
 </script>
+
 
 </body>
 
